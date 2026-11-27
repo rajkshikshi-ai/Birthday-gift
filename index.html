@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Rohitaa!</title>
+  <style>
+    :root {
+      --bg-start: #fdf2f8;
+      --bg-end: #fef3c7;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e6;
+      --gold: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .card {
+      position: relative;
+      max-width: 640px;
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      text-align: center;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .divider {
+      width: 72px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      border-radius: 999px;
+      margin: 0 auto 24px;
+    }
+
+    .message p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .message p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sign-off {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px dashed #e5e7eb;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .btn {
+      margin-top: 24px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.25);
+    }
+
+    .btn:hover {
+      background: #be123c;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(225, 29, 72, 0.32);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 16px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0.9;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 32px 20px;
+      }
+      .message p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">12 Years of Friendship </div>
+    <h1>Happy Birthday, Rohitaa! </h1>
+    <p class="subtitle">Celebrating You &amp; Over a Decade of Memories </p>
+    <div class="divider"></div>
+
+    <div class="message">
+      <p>
+        Happy Birthday, Rohitaa!  Twelve years of friendship is something truly rare and special, and I am so grateful to have had you by my side through so many chapters, changes, and milestones .
+      </p>
+      <p>
+        From countless laughs and inside jokes to honest advice and quiet support when things got heavy, you have been a constant I can always count on. Watching you grow and shine over the last twelve years has been one of my favorite things .
+      </p>
+      <p>
+        Wishing you a year ahead filled with good health, big wins, peace of mind, and every happiness you deserve. Here to twelve amazing years and to many more ahead! 
+      </p>
+    </div>
+
+    <div class="sign-off">
+      Cheers to 12 years and counting,<br />
+      <span>kshiraj </span>
+    </div>
+
+    <button class="btn" id="celebrateBtn" type="button">Celebrate Again </button>
+  </main>
+
+  <script>
+    const colors = ["#e11d48", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6", "#ec4899"];
+
+    function launchConfetti(count = 45) {
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (Math.random() * 2 + 2.5).toFixed(2) + "s";
+        piece.style.animationDelay = (Math.random() * 0.6).toFixed(2) + "s";
+        piece.style.width = (Math.random() * 7 + 6).toFixed(0) + "px";
+        piece.style.height = (Math.random() * 10 + 10).toFixed(0) + "px";
+
+        document.body.appendChild(piece);
+        piece.addEventListener("animationend", () => piece.remove());
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => launchConfetti(50));
+    document.getElementById("celebrateBtn").addEventListener("click", () => launchConfetti(45));
+  </script>
+</body>
+</html>
